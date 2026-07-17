@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Instagram | Hotel Serra Canela</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --terra:      #C4581A;
+  --terra-dark: #A04418;
+  --terra-light:#D46830;
+  --teal:       #1A4A5A;
+  --teal-mid:   #245A6A;
+  --teal-light: #2E7080;
+  --navy:       #1A2E3A;
+  --navy-btn:   #1E3848;
+  --white:      #FFFFFF;
+  --off-white:  #FAFAF8;
+  --cream:      #F5F0E8;
+  --dark:       #1A1410;
+  --mid:        #5A4A38;
+  --light:      #9A8A70;
+  --border:     #E0D4C0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--dark);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV - white with terra/navy like site */
+.nav {
+  background: var(--white);
+  padding: 0 64px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--terra);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-logo-icon {
+  width: 38px;
+  height: 38px;
+  background: var(--terra);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.nav-logo-icon svg { width: 24px; height: 24px; }
+.nav-logo-text {
+  line-height: 1.1;
+}
+.nav-logo-text strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--terra);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.nav-logo-text span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--teal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nav-right {
+  font-size: 0.52rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--light);
+}
+
+/* HERO - white bg like site */
+.hero {
+  background: var(--off-white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--terra);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--teal);
+}
+.hero-badge {
+  background: var(--terra);
+  color: var(--white);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  margin-bottom: 32px;
+  display: inline-block;
+}
+.hero-pretitle {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--mid);
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+.hero-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(5rem, 15vw, 11rem);
+  font-weight: 300;
+  color: var(--terra);
+  line-height: 1;
+  display: block;
+  letter-spacing: -0.02em;
+}
+.hero-number-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-top: 14px;
+  display: block;
+}
+.hero-divider {
+  width: 56px;
+  height: 4px;
+  background: var(--teal);
+  margin: 36px auto;
+}
+.hero-sub {
+  font-size: 1rem;
+  color: var(--mid);
+  max-width: 520px;
+  line-height: 1.8;
+}
+.hero-sub strong { color: var(--dark); font-weight: 700; }
+
+/* TERRA BAR - like site's booking bar */
+.calc-bar {
+  background: var(--terra);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.calc-item {
+  padding: 22px 28px;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  text-align: center;
+}
+.calc-item:last-child { border-right: none; background: rgba(0,0,0,0.12); }
+.calc-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: var(--white);
+  display: block;
+  line-height: 1;
+}
+.calc-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-top: 5px;
+  display: block;
+}
+.calc-note {
+  font-size: 0.6rem;
+  color: var(--light);
+  text-align: center;
+  padding: 10px 60px;
+  background: var(--cream);
+  font-style: italic;
+  border-bottom: 1px solid var(--border);
+}
+
+/* TEAL SECTION - like site's teal bars */
+.teal-bar {
+  background: var(--teal);
+  padding: 24px 60px;
+  text-align: center;
+}
+.teal-bar p {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* PROBLEMS */
+.problems {
+  background: var(--white);
+  padding: 80px 60px;
+}
+.section-header { text-align: center; margin-bottom: 52px; }
+.section-label {
+  display: inline-block;
+  border-bottom: 3px solid var(--terra);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--terra);
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+  font-weight: 400;
+  color: var(--dark);
+  line-height: 1.15;
+}
+.section-title em { font-style: italic; color: var(--terra); }
+
+.problems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.prob-card {
+  background: var(--off-white);
+  padding: 36px 28px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--terra);
+  position: relative;
+}
+.prob-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--border);
+  line-height: 1;
+  position: absolute;
+  top: 16px; right: 20px;
+}
+.prob-icon { font-size: 1.5rem; margin-bottom: 14px; display: block; }
+.prob-card h3 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.prob-card p {
+  font-size: 0.8rem;
+  color: var(--mid);
+  line-height: 1.75;
+}
+.prob-tag {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background: var(--terra);
+  color: var(--white);
+}
+.prob-tag.teal { background: var(--teal); }
+.prob-tag.outline {
+  background: transparent;
+  border: 1px solid var(--terra);
+  color: var(--terra);
+}
+
+/* TEAL SECTION - actions */
+.actions-section {
+  background: var(--teal);
+  padding: 80px 60px;
+}
+.actions-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.actions-left .section-title { color: var(--white); text-align: left; }
+.actions-left .section-title em { color: rgba(255,255,255,0.7); }
+.actions-left .section-label { color: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.3); }
+.actions-body {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.8;
+  margin-top: 20px;
+}
+.actions-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.action-item {
+  background: rgba(255,255,255,0.06);
+  border-left: 4px solid var(--terra);
+  padding: 18px 22px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.action-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--terra-light);
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 24px;
+}
+.action-text strong {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+.action-text span {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.45);
+}
+
+/* REEL HIGHLIGHT */
+.reel-section {
+  background: var(--terra);
+  padding: 60px;
+  text-align: center;
+}
+.reel-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+  align-items: center;
+}
+.reel-stat {
+  padding: 32px 24px;
+  background: rgba(0,0,0,0.12);
+}
+.reel-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--white);
+  display: block;
+  line-height: 1;
+}
+.reel-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-top: 6px;
+  display: block;
+}
+.reel-msg {
+  padding: 32px 28px;
+  background: rgba(0,0,0,0.08);
+  grid-column: span 1;
+}
+.reel-msg p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+}
+
+/* PROOF */
+.proof {
+  background: var(--cream);
+  padding: 80px 60px;
+  border-top: 1px solid var(--border);
+}
+.proof-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+.proof-numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 40px 0;
+}
+.pn {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--terra);
+  padding: 44px 28px;
+}
+.pn-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--terra);
+  display: block;
+  line-height: 1;
+}
+.pn-label {
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-top: 10px;
+  display: block;
+}
+.proof-quote {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--teal);
+  padding: 28px 36px;
+  background: var(--white);
+  text-align: left;
+}
+.proof-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--dark);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* CTA */
+.cta {
+  background: var(--navy);
+  padding: 96px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--terra);
+}
+.cta-inner { max-width: 480px; margin: 0 auto; position: relative; z-index: 1; }
+.cta-label {
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 20px;
+  display: block;
+}
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.cta-title em { font-style: italic; color: rgba(255,255,255,0.7); }
+.cta-body {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.75;
+  margin-bottom: 40px;
+}
+/* Button exactly like site: terra/orange solid */
+.cta-btn {
+  display: inline-block;
+  background: var(--terra);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 18px 52px;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+.cta-btn:hover { background: var(--terra-dark); }
+.cta-note {
+  margin-top: 16px;
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+}
+
+/* FOOTER */
+footer {
+  background: var(--teal);
+  padding: 22px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.f-l { font-size: 0.54rem; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; }
+.f-l span { color: rgba(255,255,255,0.7); }
+.f-r { font-size: 0.52rem; color: rgba(255,255,255,0.2); letter-spacing: 0.08em; }
+
+@media (max-width: 860px) {
+  .nav { padding: 0 24px; }
+  .hero { padding: 64px 24px; min-height: auto; }
+  .calc-bar { grid-template-columns: 1fr 1fr; }
+  .calc-note, .teal-bar { padding: 10px 24px; }
+  .problems { padding: 60px 24px; }
+  .problems-grid { grid-template-columns: 1fr; }
+  .actions-section { padding: 60px 24px; }
+  .actions-inner { grid-template-columns: 1fr; gap: 40px; }
+  .reel-section { padding: 40px 24px; }
+  .reel-inner { grid-template-columns: 1fr; }
+  .reel-msg { grid-column: span 1; }
+  .proof { padding: 60px 24px; }
+  .proof-numbers { grid-template-columns: 1fr; }
+  .cta { padding: 72px 24px; }
+  footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="9" height="9" stroke="white" stroke-width="1.5" fill="none"/>
+        <rect x="13" y="2" width="9" height="9" stroke="white" stroke-width="1.5" fill="none"/>
+        <rect x="2" y="13" width="9" height="9" stroke="white" stroke-width="1.5" fill="none"/>
+        <rect x="13" y="13" width="9" height="9" stroke="white" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">
+      <strong>Serra</strong>
+      <span>Canela</span>
+    </div>
+  </div>
+  <div class="nav-right">Diagnóstico · Instagram</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-badge">Hotel Serra Canela · Canela RS</span>
+  <p class="hero-pretitle">O Instagram do hotel pode estar deixando de faturar</p>
+  <span class="hero-number">R$7.200</span>
+  <span class="hero-number-label">todo mês em reservas não geradas</span>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">
+    Com <strong>4.821 seguidores</strong> e apenas <strong>3 a 44 curtidas por post</strong>, o perfil tem potencial real. Um Reel já chegou a <strong>25.600 visualizações</strong>. Falta estratégia para transformar isso em reservas.
+  </p>
+</section>
+
+<!-- CALC BAR -->
+<div class="calc-bar">
+  <div class="calc-item">
+    <span class="calc-val">R$300</span>
+    <span class="calc-label">Diária média Canela</span>
+  </div>
+  <div class="calc-item">
+    <span class="calc-val">3 noites</span>
+    <span class="calc-label">Estadia média</span>
+  </div>
+  <div class="calc-item">
+    <span class="calc-val">8</span>
+    <span class="calc-label">Reservas/mês perdidas</span>
+  </div>
+  <div class="calc-item">
+    <span class="calc-val">R$7.200</span>
+    <span class="calc-label">Total mensal perdido</span>
+  </div>
+</div>
+<p class="calc-note">Estimativa conservadora. Hotéis com estratégia digital ativa em Canela convertem entre 6 e 15 reservas mensais pelas redes sociais.</p>
+
+<!-- TEAL BAR -->
+<div class="teal-bar">
+  <p>SEU CONFORTO É A NOSSA PRIORIDADE — E O INSTAGRAM DEVERIA PROVAR ISSO TODA SEMANA</p>
+</div>
+
+<!-- PROBLEMS -->
+<div class="problems">
+  <div class="section-header">
+    <div class="section-label">Por que isso está acontecendo</div>
+    <h2 class="section-title">Os problemas que estão<br><em>bloqueando as reservas</em></h2>
+  </div>
+
+  <div class="problems-grid">
+    <div class="prob-card">
+      <span class="prob-num">01</span>
+      <span class="prob-icon">📉</span>
+      <h3>Engajamento desproporcional para 4.821 seguidores</h3>
+      <p>Média de 3 a 44 curtidas por post indica taxa abaixo de 1%. O algoritmo para de distribuir o conteúdo e o hotel fica invisível para quem ainda não segue.</p>
+      <span class="prob-tag">Crítico</span>
+    </div>
+    <div class="prob-card">
+      <span class="prob-num">02</span>
+      <span class="prob-icon">🎬</span>
+      <h3>Reel de 25.6k views não virou estratégia</h3>
+      <p>Um tour pelo hotel chegou a 25.600 visualizações. A fórmula está provada: conteúdo de tour e walkthrough funciona. Mas não foi replicado. Continua sendo exceção, não padrão.</p>
+      <span class="prob-tag teal">Oportunidade perdida</span>
+    </div>
+    <div class="prob-card">
+      <span class="prob-num">03</span>
+      <span class="prob-icon">👥</span>
+      <h3>Zero hóspedes reais no conteúdo</h3>
+      <p>Quase nenhuma foto ou vídeo mostra pessoas reais se hospedando. Fotos de estrutura vendem o produto. Hóspedes reais vendem a experiência. O perfil só faz o primeiro.</p>
+      <span class="prob-tag">Alta prioridade</span>
+    </div>
+    <div class="prob-card">
+      <span class="prob-num">04</span>
+      <span class="prob-icon">🔄</span>
+      <h3>Frequência inconstante de publicação</h3>
+      <p>Períodos de 2-3 posts por semana alternados com vácuos de 1 a 2 meses. Apenas 60 publicações totais no perfil. O algoritmo penaliza inconsistência e reduz alcance.</p>
+      <span class="prob-tag">Alta prioridade</span>
+    </div>
+    <div class="prob-card">
+      <span class="prob-num">05</span>
+      <span class="prob-icon">🎨</span>
+      <h3>Identidade visual inconsistente no feed</h3>
+      <p>Alternância entre fotos de ambiente, artes com cores vivas e diferentes estilos gráficos. Não há "assinatura visual" que torne o Serra Canela reconhecível no feed.</p>
+      <span class="prob-tag outline">Prioridade</span>
+    </div>
+    <div class="prob-card">
+      <span class="prob-num">06</span>
+      <span class="prob-icon">🗺️</span>
+      <h3>Nenhum conteúdo sobre Canela como destino</h3>
+      <p>Canela tem a Catedral de Pedra, Parque do Caracol, neve no inverno. Zero conteúdo sobre isso no perfil. Quem pesquisa "o que fazer em Canela" nunca encontra o Serra Canela.</p>
+      <span class="prob-tag outline">Prioridade</span>
+    </div>
+  </div>
+</div>
+
+<!-- REEL HIGHLIGHT -->
+<div class="reel-section">
+  <div class="reel-inner">
+    <div class="reel-stat">
+      <span class="reel-val">25.6k</span>
+      <span class="reel-label">Views no Reel de tour</span>
+    </div>
+    <div class="reel-stat">
+      <span class="reel-val">8x</span>
+      <span class="reel-label">Acima da média dos outros Reels</span>
+    </div>
+    <div class="reel-msg">
+      <p>"O tour pelo hotel já provou que o formato funciona. O trabalho agora é fazer isso toda semana, não uma vez no histórico."</p>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIONS -->
+<div class="actions-section">
+  <div class="actions-inner">
+    <div class="actions-left">
+      <div class="section-label">O que pode mudar</div>
+      <h2 class="section-title">Seis ações para o Instagram<br><em>começar a gerar reservas</em></h2>
+      <p class="actions-body">O Serra Canela tem legendas com narrativa, destaques bem organizados e um Reel que provou alcance viral. A base está lá. Falta consistência e estratégia.</p>
+    </div>
+    <div class="actions-right">
+      <div class="action-item">
+        <span class="action-num">1</span>
+        <div class="action-text">
+          <strong>Replicar o Reel de tour toda semana</strong>
+          <span>O formato de 25.6k já está provado. Repetir com cada área do hotel.</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <span class="action-num">2</span>
+        <div class="action-text">
+          <strong>Publicar 3 a 4 vezes por semana sem parar</strong>
+          <span>Consistência é o que o algoritmo mais valoriza. Sem exceções.</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <span class="action-num">3</span>
+        <div class="action-text">
+          <strong>Mostrar hóspedes reais toda semana</strong>
+          <span>Pedir permissão e publicar. Prova social converte mais que estrutura vazia.</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <span class="action-num">4</span>
+        <div class="action-text">
+          <strong>Criar conteúdo sobre Canela como destino</strong>
+          <span>Catedral, Caracol, neve. Quem pesquisa Canela encontra o Serra Canela.</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <span class="action-num">5</span>
+        <div class="action-text">
+          <strong>Adicionar CTA claro em todo post</strong>
+          <span>"Reserve agora" ou "Chame no WhatsApp" em cada legenda.</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <span class="action-num">6</span>
+        <div class="action-text">
+          <strong>Tráfego pago no Meta Ads para inverno e feriados</strong>
+          <span>Campanhas antecipadas para temporada de neve e datas comemorativas.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROOF -->
+<div class="proof">
+  <div class="proof-inner">
+    <div class="section-label">Resultado comprovado na região</div>
+    <h2 class="section-title">O que já foi gerado com<br><em>menos de R$900 investidos</em></h2>
+    <div class="proof-numbers">
+      <div class="pn">
+        <span class="pn-val">725</span>
+        <span class="pn-label">Contatos de potenciais hóspedes gerados</span>
+      </div>
+      <div class="pn">
+        <span class="pn-val">R$1,25</span>
+        <span class="pn-label">Custo por contato interessado em reservar</span>
+      </div>
+    </div>
+    <div class="proof-quote">
+      <p>"Trabalhando com uma pousada da Serra Gaúcha, geramos 725 conversas no WhatsApp com potenciais hóspedes com menos de R$900 em tráfego pago. O mesmo resultado é possível para o Hotel Serra Canela."</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-inner">
+    <span class="cta-label">Próximo passo</span>
+    <h2 class="cta-title">Agende uma conversa<br><em>gratuita com Pedro</em></h2>
+    <p class="cta-body">20 a 30 minutos para entender como funciona, tirar dúvidas e ver se faz sentido para o Serra Canela.</p>
+    <a href="https://wa.me/5555991011436" class="cta-btn">Reservar conversa gratuita</a>
+    <p class="cta-note">Gratuito · Sem compromisso · 20 a 30 minutos</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-l">Diagnóstico por <span>Pedro Munareto</span> · Gestor de Instagram e Tráfego Pago</div>
+  <div class="f-r">Exclusivo para Hotel Serra Canela · Canela RS</div>
+</footer>
+
+</body>
+</html>
